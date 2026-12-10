@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Orders zero and one cannot satisfy distinctness. A disconnected graph can be restricted to the common connected component of its transferring pair.",
+      "clause": "mixed-adjacency",
+      "conclusion": "The matrix condition supplies a unitary transition matrix for all real times and gives the amplitude test used in the conclusion.",
+      "definitions": "Zero diagonal excludes loops. Hermitian symmetry pairs zero with zero, one with one, and the two imaginary units, giving the three adjacency types in the source.",
+      "dependencies": "The encoding uses Mathlib complex matrices and conjugation. EJC §2, p. 3 specifies the adjacency entries.",
+      "hypotheses": "The universal implication takes the mixed adjacency predicate as a hypothesis. The finite index and allowed entries impose the simple unweighted domain.",
+      "nonvacuity": "Song’s nine-vertex graph gives a qualifying matrix by multiplying the displayed real skew adjacency matrix by the imaginary unit.",
+      "quantifiers": "The target quantifies over all natural orders and all complex matrices on the associated finite vertex sets. The entry conditions range over every ordered pair.",
+      "scope_and_credit": "The adjacency convention follows Song and Lin’s journal paper, and Song v1’s example uses just the arc and missing-edge cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponential is the identity at zero, and evolution at negative t is the adjoint of the evolution at t.",
+      "clause": "walk",
+      "conclusion": "The return, forward transfer and reverse transfer all use entries of this same exponential.",
+      "definitions": "Time is embedded in the complex numbers and multiplied by the negative imaginary unit before scaling the matrix and taking the matrix exponential.",
+      "dependencies": "The code uses the matrix normed algebra for the exponential. The group law and unitarity are recorded in EJC §2, equation (1).",
+      "hypotheses": "Hermiticity makes the exponent skew-Hermitian, so the walk is unitary at every real time.",
+      "nonvacuity": "In Song’s oriented graph the imaginary factors cancel, giving the real exponential used to evaluate the explicit example.",
+      "quantifiers": "For every real t the evolution uses the same matrix and the same ordered vertex indices.",
+      "scope_and_credit": "The exponent sign and real-time domain are specified by the journal authors in §2, p. 4 and agree with Song v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With equal endpoints the diagonal modulus test permits every unit return phase.",
+      "clause": "transfer-coordinate",
+      "conclusion": "Column a corresponds to the starting state. Row b corresponds to the destination and the row and column swap for the reverse event.",
+      "definitions": "In a unitary matrix, a column with a unit-modulus entry has zero entries elsewhere. The unit entry gives the phase in the basis-vector definition.",
+      "dependencies": "The column convention, modulus-one phase and unitarity follow from EJC §2, p. 4 and Lemma 1.",
+      "hypotheses": "Unitarity follows from the Hermitian matrix assumption and justifies recovering the full basis-vector condition from one scalar amplitude.",
+      "nonvacuity": "Song’s equation (7.4) gives amplitude one in row 4, column 0. Equation (7.5) gives zero in row 0, column 4 at the same time.",
+      "quantifiers": "The predicate applies to all ordered pairs and all real times. The phase can depend on both endpoints and the time.",
+      "scope_and_credit": "The vector statement follows Song and Lin. The scalar predicate is its equivalent expression for a unitary walk.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real times include zero and negatives. For a periodic source, adding a sufficiently large integer multiple of the period gives a positive time for any reached vertex.",
+      "clause": "two-vertex-class",
+      "conclusion": "The subset condition and the two memberships yield exact equality with the two-vertex set in the frozen statement.",
+      "definitions": "The class of a consists of its PST targets over all real times. It contains a by the identity and b by the first-transfer hypothesis.",
+      "dependencies": "EJC §2 defines pairwise PST and MST. The evolution group law connects pairwise reachability to the class definition in Song v1 §2.",
+      "hypotheses": "Distinctness and the actual forward transfer to b establish two members. The universal condition excludes any further member.",
+      "nonvacuity": "Theorem 7.3 proves that Song’s graph has exact class {0,4} by checking the only two possible nontrivial transfer times in a period.",
+      "quantifiers": "Every vertex is tested for reachability, with an existential real transfer time for each destination.",
+      "scope_and_credit": "The two-vertex class follows EJC §8, which lists two-vertex PST alongside three- and four-vertex MST. Song v1 uses the exact class size in its counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict positivity excludes the identity at time zero. A vertex stationary up to phase at every time has no least positive return.",
+      "clause": "least-positive-return",
+      "conclusion": "T is the least positive vertex period used in the time ratio, and the transfer pair has this period in common.",
+      "definitions": "On the diagonal the first-positive predicate tests a unit-modulus entry at T and rules out any earlier positive diagonal entry of modulus one.",
+      "dependencies": "EJC §2 defines phase returns and §4 uses least periods. Song v1 Lemma 2.2 asserts common return times for the class.",
+      "hypotheses": "The period is supplied as a hypothesis. Commuting the walk for a return time with the walk for a transfer to b gives the same return-time set at b.",
+      "nonvacuity": "Equation (7.7) in Song v1 shows the first positive time when the source return amplitude has unit modulus is 2π/√3.",
+      "quantifiers": "The claim ranges over real T with a return there and no return at any smaller strictly positive real time.",
+      "scope_and_credit": "The target adopts the vertex-period reading of the journal question. Song’s example also has that same least positive global period.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The transfer-time cosets give first positive forward and reverse times τ and T minus τ. Universal ordering includes the case where the reverse direction has the earlier representative.",
+      "clause": "least-positive-forward",
+      "conclusion": "The target uses this τ for the normalized ratio and for testing the reversed ordered pair at the same instant.",
+      "definitions": "A first positive transfer is a positive time with actual PST and with no earlier positive time of transfer for the same ordering.",
+      "dependencies": "EJC §4 Lemmas 6–8 and Song v1 Lemma 2.2 describe the first times. Adding any integer multiple of the common period preserves rationality and simultaneity.",
+      "hypotheses": "The endpoints are distinct and the periodic source has an actual transfer at the positive time τ.",
+      "nonvacuity": "The proof of Theorem 7.3, using equations (7.4) and (7.7), locates Song’s first forward transfer at T divided by three.",
+      "quantifiers": "The minimum predicate checks every real s strictly between zero and the proposed forward time for the ordered pair.",
+      "scope_and_credit": "The frozen formulation makes the positive forward representative explicit, consistent with the discussion by the journal authors and Song’s later answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adding whole periods changes the normalized time by an integer and preserves its rationality.",
+      "clause": "rational-ratio",
+      "conclusion": "Rationality implies simultaneous reverse transfer in the affirmative statement, the contrapositive of irrationality for one-way events.",
+      "definitions": "The quotient is real. Equality to an embedded rational expresses exactly membership in the rational numbers.",
+      "dependencies": "This translation uses the canonical rational embedding and the transfer-time cosets of Song v1 Lemma 2.2.",
+      "hypotheses": "Strictly positive T ensures that normalization divides by a nonzero period.",
+      "nonvacuity": "The period T and first transfer T divided by three in the written example give the rational witness one third.",
+      "quantifiers": "A rational witness may depend on the graph, the ordered pair and the two times fixed by the earlier hypotheses.",
+      "scope_and_credit": "Song and Lin posed the irrationality question. Song gave a later example where the normalized time is rational.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eventual reverse event at another time may coexist with one-way transfer at τ. Song’s example has reverse transfer at 2τ.",
+      "clause": "simultaneous-reverse",
+      "conclusion": "Testing both directions at τ is precisely simultaneous two-way transfer in the sense of EJC §3.",
+      "definitions": "With b the source and a the destination, the reverse amplitude is in row a and column b.",
+      "dependencies": "EJC §3 defines both directions at the same instant. Song v1 equations (7.4) to (7.6) distinguish the ordered amplitudes and the two times.",
+      "hypotheses": "The antecedents include the actual forward transfer at τ, the exact two-vertex class and rationality of the time ratio.",
+      "nonvacuity": "For a graph consisting of a single undirected edge, transfer occurs in both directions at the first time, with normalized time one half.",
+      "quantifiers": "At every eligible ordered pair, the conclusion evaluates the reversed pair at the particular forward time τ.",
+      "scope_and_credit": "Song and Lin define one-way and two-way PST. Equation (7.5) in Song’s later counterexample gives zero reverse amplitude at τ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The example has the least global period T too. The existence of reverse transfer at 2τ leaves its failure at τ intact.",
+      "clause": "counterexample",
+      "conclusion": "At τ the counterexample needs a reverse amplitude whose modulus differs from one. Equation (7.5) gives zero.",
+      "definitions": "The frozen Lean names the affirmative implication wishpool_target_prop. The frozen README specifies wishpool_disproof as its negation.",
+      "dependencies": "The written counterexample uses Theorem 7.3 and equations (7.4) through (7.7). Its Lean instantiation would use the frozen target definitions.",
+      "hypotheses": "The witness must satisfy mixed adjacency, distinctness, the two first-positive conditions, exact class membership and rational normalized time.",
+      "nonvacuity": "Song v1 Theorem 7.3 gives a nine-vertex connected oriented graph with all antecedents and a failed same-time reverse transfer.",
+      "quantifiers": "A single finite graph with a specified ordered pair and times can refute the universal affirmative assertion.",
+      "scope_and_credit": "The question belongs to Xingkun Song and Huiqiu Lin’s journal paper. Xingkun Song gave the written disproof in the later preprint.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ef49ffd78474eef3518cfd2a7fb98629ceab4661c0f33fa69b961a777fd5ee78",
+  "repository": "lean4human/L4H-20261210-164536-C105-SongLinProblem35RationalFirstPerfectStateTransfer",
+  "reviewer_operation": "site-review-8QdasdGPu0ipcaYiSRPZa4ZbhqKk97ama3G_1KGFE9A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the full affirmative question and its counterexample obligation, the mixed-graph entries, the real-time matrix exponential, unit-phase PST, exact two-vertex class membership, both least-positive times, the rational ratio and same-time reverse direction. Each excerpt is verbatim from the frozen README and each Lean fragment occurs verbatim in the frozen Target. EJC §8 distinguishes two-vertex transfer from MST on three or four vertices. The transfer-time cosets in Song v1 Lemma 2.2 justify selecting the first positive representative while preserving rationality and simultaneity. Theorem 7.3 supplies the written counterexample and its attribution.",
+  "source_digest": "a4dd4e1bac81813bcb924f07a19fb7b2d29362812e68b428a92009ba5e3a2976",
+  "target_id": "proposition"
+}
