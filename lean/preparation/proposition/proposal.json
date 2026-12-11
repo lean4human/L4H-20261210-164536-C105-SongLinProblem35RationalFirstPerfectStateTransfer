@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Hermitian adjacency matrix $H$ has zero diagonal. An undirected edge $ab$ gives $H_{a,b}=H_{b,a}=1$, an arc from $a$ to $b$ gives $H_{a,b}=\\mathrm{i}$ and $H_{b,a}=-\\mathrm{i}$, and a missing edge gives zero entries.",
+      "id": "mixed-adjacency",
+      "lean_fragment": "H.IsHermitian ∧\n    (∀ a, H a a = 0) ∧\n    ∀ a b, H a b = 0 ∨ H a b = 1 ∨ H a b = Complex.I ∨ H a b = -Complex.I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $U_H(t)=\\exp(-\\mathrm{i}tH)$.",
+      "id": "walk",
+      "lean_fragment": "NormedSpace.exp ((-Complex.I * (t : ℂ)) • H)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Perfect state transfer from $a$ to $b$ at real time $t$ means $U_H(t)\\mathbf{e}_a=\\gamma\\mathbf{e}_b$ for a complex phase $\\gamma$ with $|\\gamma|=1$, equivalently $|U_H(t)_{b,a}|=1$.",
+      "id": "transfer-coordinate",
+      "lean_fragment": "‖SongLin35.evolution H t b a‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose the complete class of vertices reached by perfect state transfer from $a$ is $\\{a,b\\}$.",
+      "id": "two-vertex-class",
+      "lean_fragment": "(∀ c : Fin n, (∃ t : ℝ, SongLin35.PST H a c t) → c = a ∨ c = b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A return to $a$ allows any unit phase, and $T$ is the least strictly positive return time.",
+      "id": "least-positive-return",
+      "lean_fragment": "SongLin35.IsFirstPositiveTransfer H a a T →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\tau$ the first positive transfer time from $a$ to $b$.",
+      "id": "least-positive-forward",
+      "lean_fragment": "0 < t ∧ SongLin35.PST H a b t ∧\n    ∀ s : ℝ, 0 < s → s < t → ¬ SongLin35.PST H a b s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\tau/T\\in\\mathbb{Q}$,",
+      "id": "rational-ratio",
+      "lean_fragment": "(∃ q : ℚ, (q : ℝ) = τ / T) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must perfect state transfer from $b$ to $a$ also occur at time $\\tau$?",
+      "id": "simultaneous-reverse",
+      "lean_fragment": "SongLin35.PST H b a τ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If it need not, give a counterexample.",
+      "id": "counterexample",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (H : Matrix (Fin n) (Fin n) ℂ), SongLin35.IsMixedAdjacency H →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bbce5156e67a38a1bd698df8e332dd9e90d58067",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the affirmative implication through the Hermitian adjacency walk, the least positive vertex return, the first positive forward transfer and the reverse matrix entry at that same instant.",
+      "credit": "Xingkun Song and Huiqiu Lin posed Problem 35 in EJC 33(3), #P3.60. Xingkun Song gave the written nine-vertex counterexample in arXiv:2610.08333v1, Theorem 7.3.",
+      "motivation": "The question asks whether arithmetic of the first normalized transfer time forces simultaneous reverse transfer in a complete two-vertex class.",
+      "statement": "Let $a$ and $b$ be distinct vertices in a finite simple unweighted mixed graph. Suppose the complete class of vertices reached by perfect state transfer from $a$ is $\\{a,b\\}$. Let $T$ be the minimum positive period at $a$ and $\\tau$ the first positive transfer time from $a$ to $b$. If $\\tau/T\\in\\mathbb{Q}$, must perfect state transfer from $b$ to $a$ also occur at time $\\tau$? If it need not, give a counterexample.",
+      "title": "Rational first perfect state transfer and simultaneous reverse transfer (Song–Lin Problem 35)"
+    },
+    "zh": {
+      "contribution": "冻结目标用厄米邻接演化、最小正顶点回归、首次正向转移及同一时刻的反向矩阵条目来表述原题的肯定命题。",
+      "credit": "Xingkun Song 与 Huiqiu Lin 在 EJC 33(3), #P3.60 第 8 节提出问题 35。Xingkun Song 在 arXiv:2610.08333v1 定理 7.3 给出九顶点书面反例。",
+      "motivation": "问题考察完整转移类恰含两个顶点时，归一化的首次转移时刻为有理数是否迫使同一时刻发生反向转移。",
+      "statement": "设 $a$ 和 $b$ 是有限简单无权混合图中的不同顶点。从 $a$ 经完美态转移可到达的完整转移类恰为 $\\{a,b\\}$。设 $T$ 是 $a$ 的最小正周期，$\\tau$ 是从 $a$ 到 $b$ 的首次正转移时刻。若 $\\tau/T\\in\\mathbb{Q}$，是否必在时刻 $\\tau$ 同时发生从 $b$ 到 $a$ 的完美态转移？若并非必然，请给出反例。",
+      "title": "有理归一化首次完美态转移与同时反向转移（Song–Lin 问题 35）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164536-C105-SongLinProblem35RationalFirstPerfectStateTransfer",
+  "review_scope": {
+    "boundary_cases": "Distinctness excludes a zero-time transfer between endpoints and rules out orders below two. Strict positivity makes the ratio meaningful. At time zero the complete class contains the source.",
+    "correspondence": {
+      "conclusion": "The affirmative implication requires PST from the forward destination back to the forward source at the same time τ. A counterexample proves the negation.",
+      "correspondence": "Unitarity identifies the destination-row source-column amplitude condition with the unit-phase vector condition. Song v1 Lemma 2.2 gives the common least period and the transfer-time cosets, which preserve rationality and simultaneity when reducing to the first positive forward time.",
+      "definitions": "The target encodes the mixed adjacency and unitary walk of EJC §2, coordinate-line vertex returns and the complete class of real-time transfers.",
+      "hypotheses": "An arbitrary finite simple unweighted mixed graph, a distinct ordered pair, its least positive source return T and least positive forward transfer τ, exactly two reachable vertices, and a rational τ/T.",
+      "reviewer": "site-review-8QdasdGPu0ipcaYiSRPZa4ZbhqKk97ama3G_1KGFE9A",
+      "scope": "The two-vertex class follows the four types distinguished in EJC §8. The walk respects connected components. Song v1’s written counterexample is connected and also globally periodic.",
+      "source_statement": "EJC §8, Problem 35, p. 27 asks whether all instances of one-way perfect state transfer between two vertices occur at irrational multiples of the period and asks for a counterexample otherwise."
+    },
+    "dependencies": "Lean uses Mathlib complex square matrices and their exponential. EJC §§2–4 and Song v1 Lemma 2.2 justify the correspondence, and Theorem 7.3 supplies the written counterexample.",
+    "domains": "Finite natural vertex counts, complex Hermitian adjacency with entries zero, one and the signed imaginary units, real times and rational witnesses embedded into the reals.",
+    "nonvacuity": "The connected nine-vertex graph in Song v1 Theorem 7.3 satisfies every antecedent. Its class is {0,4}, its least period is 2π/√3 and its first forward time is one third of that period.",
+    "preparer": "site-publication-bbce5156e67a38a1bd698df8e332dd9e90d58067",
+    "reviewer": "site-review-8QdasdGPu0ipcaYiSRPZa4ZbhqKk97ama3G_1KGFE9A",
+    "source_sha256": "a4dd4e1bac81813bcb924f07a19fb7b2d29362812e68b428a92009ba5e3a2976",
+    "target_digest": "6a9eb72bf30880e0d5e3c6476eac1020b1d9ae835c03abf834dc73c5be051730"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingkun Song",
+      "Huiqiu Lin"
+    ],
+    "locator": "§8, Problem 35, p. 27. See §2 and §3 for the vertex period and the direction of transfer, and §4, Lemmas 6–8, for the least positive common vertex period and the first transfer times.",
+    "path": "README.md",
+    "prior_credit": "Xingkun Song and Huiqiu Lin posed Problem 35 in the September 2026 journal version. Xingkun Song answered it negatively in arXiv:2610.08333v1, §7.2, Theorem 7.3. The complete class of the counterexample has two vertices, the first forward transfer is at $T/3$, and the reverse amplitude at that time is zero by (7.5). Equation (7.7) confirms the least positive vertex period, which is also its least positive global period.",
+    "revision": "bbce5156e67a38a1bd698df8e332dd9e90d58067",
+    "sha256": "a4dd4e1bac81813bcb924f07a19fb7b2d29362812e68b428a92009ba5e3a2976"
+  },
+  "source_digest": "a4dd4e1bac81813bcb924f07a19fb7b2d29362812e68b428a92009ba5e3a2976",
+  "sources": {
+    "README.md": {
+      "sha256": "a4dd4e1bac81813bcb924f07a19fb7b2d29362812e68b428a92009ba5e3a2976"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\n/-- Hermitian adjacency of a finite simple unweighted mixed graph. -/\ndef SongLin35.IsMixedAdjacency {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  H.IsHermitian ∧\n    (∀ a, H a a = 0) ∧\n    ∀ a b, H a b = 0 ∨ H a b = 1 ∨ H a b = Complex.I ∨ H a b = -Complex.I\n\n/-- The transition matrix for the adjacency walk. -/\nnoncomputable def SongLin35.evolution {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)\n    (t : ℝ) : Matrix (Fin n) (Fin n) ℂ :=\n  NormedSpace.exp ((-Complex.I * (t : ℂ)) • H)\n\n/-- The coordinate in row b and column a has unit modulus exactly at PST from a to b. -/\ndef SongLin35.PST {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)\n    (a b : Fin n) (t : ℝ) : Prop :=\n  ‖SongLin35.evolution H t b a‖ = 1\n\n/-- The first positive transfer time from a to b. For b = a this is the minimum\nvertex period, with any unit phase allowed. -/\ndef SongLin35.IsFirstPositiveTransfer {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)\n    (a b : Fin n) (t : ℝ) : Prop :=\n  0 < t ∧ SongLin35.PST H a b t ∧\n    ∀ s : ℝ, 0 < s → s < t → ¬ SongLin35.PST H a b s\n\n/-- The affirmative assertion of Song–Lin Problem 35 for a two-vertex transfer class.\nSong, arXiv:2610.08333v1, Theorem 7.3, gives a counterexample. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (H : Matrix (Fin n) (Fin n) ℂ), SongLin35.IsMixedAdjacency H →\n    ∀ (a b : Fin n) (T τ : ℝ), a ≠ b →\n      SongLin35.IsFirstPositiveTransfer H a a T →\n      SongLin35.IsFirstPositiveTransfer H a b τ →\n      (∀ c : Fin n, (∃ t : ℝ, SongLin35.PST H a c t) → c = a ∨ c = b) →\n      (∃ q : ℚ, (q : ℝ) = τ / T) →\n      SongLin35.PST H b a τ\n",
+    "state": "preparing",
+    "target_digest": "6a9eb72bf30880e0d5e3c6476eac1020b1d9ae835c03abf834dc73c5be051730"
+  },
+  "target_id": "proposition"
+}
